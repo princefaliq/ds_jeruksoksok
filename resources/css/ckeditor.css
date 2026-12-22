@@ -1,0 +1,76 @@
+
+.ck-editor__editable_inline {
+    min-height: 400px;
+    padding: 1rem 1.5rem;
+    background-color: #ffffff;
+    color: #1f2937;
+}
+
+/* ============================================
+   CKEditor — Dark Mode
+   ============================================ */
+.dark .ck-editor__editable_inline,
+.dark .ck.ck-editor__main > .ck-editor__editable {
+    background-color: #1f2937 !important;
+    color: #f9fafb !important;
+}
+
+.dark .ck-editor__editable_inline *,
+.dark .ck.ck-editor__main > .ck-editor__editable * {
+    color: #f9fafb !important;
+}
+
+.dark .ck-editor__editable_inline p,
+.dark .ck-editor__editable_inline h1,
+.dark .ck-editor__editable_inline h2,
+.dark .ck-editor__editable_inline h3,
+.dark .ck-editor__editable_inline h4,
+.dark .ck-editor__editable_inline h5,
+.dark .ck-editor__editable_inline h6,
+.dark .ck-editor__editable_inline li,
+.dark .ck-editor__editable_inline span,
+.dark .ck-editor__editable_inline strong,
+.dark .ck-editor__editable_inline em,
+.dark .ck-editor__editable_inline u,
+.dark .ck-editor__editable_inline s {
+    color: #f9fafb !important;
+}
+
+.dark .ck-editor__editable_inline a {
+    color: #60a5fa !important;
+}
+
+.dark .ck-editor__editable_inline .ck-placeholder::before {
+    color: #6b7280 !important;
+}
+
+.dark .ck.ck-toolbar {
+    border-color: #4b5563 !important;
+    background: #374151 !important;
+}
+
+.dark .ck.ck-toolbar *,
+.dark .ck.ck-toolbar .ck-button,
+.dark .ck.ck-toolbar .ck-dropdown__button {
+    color: #e5e7eb !important;
+}
+
+.dark .ck.ck-button:hover,
+.dark .ck.ck-button.ck-on {
+    background: #4b5563 !important;
+}
+
+.dark .ck.ck-editor__main > .ck-editor__editable {
+    border-color: #4b5563 !important;
+}
+
+/* Blockquote & code block */
+.dark .ck-editor__editable_inline blockquote {
+    border-left-color: #60a5fa !important;
+    color: #d1d5db !important;
+}
+
+.dark .ck-editor__editable_inline code {
+    background: #111827 !important;
+    color: #fbbf24 !important;
+}

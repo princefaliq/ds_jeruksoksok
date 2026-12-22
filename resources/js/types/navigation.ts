@@ -1,0 +1,17 @@
+// resources/js/types/navigation.ts
+import type { InertiaLinkProps } from '@inertiajs/vue3';
+import type { LucideIcon } from '@lucide/vue';
+
+export type BreadcrumbItem = {
+    title: string;
+    href: NonNullable<InertiaLinkProps['href']>;
+};
+
+export type NavItem = {
+    title: string;
+    href?: NonNullable<InertiaLinkProps['href']>;   // ⬅️ jadi opsional
+    icon?: LucideIcon;
+    isActive?: boolean;
+    permission?: string;                            // ⬅️ tambah
+    children?: NavItem[];                           // ⬅️ tambah
+};
