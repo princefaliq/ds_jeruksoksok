@@ -12,7 +12,7 @@ use Spatie\Activitylog\Support\LogOptions;
 
 class MenuItems extends Model
 {
-     use HasFactory, LogsActivityWithContext;
+    use HasFactory, LogsActivityWithContext;
 
     protected $fillable = [
         'name',
@@ -27,8 +27,7 @@ class MenuItems extends Model
         'order' => 'integer',
     ];
 
-    // ==== Relations ====
-
+    // ===== RELASI =====
     public function page(): BelongsTo
     {
         return $this->belongsTo(Page::class);
@@ -43,21 +42,16 @@ class MenuItems extends Model
     {
         return $this->hasMany(MenuItems::class, 'parent_id')->orderBy('order');
     }
-    
- /**
-     * Resolve URL final untuk menu item ini.
-     */
-    public function getUrlAttribute(): string
-    {
-        return match ($this->type) {
-            'page'  => $this->page ? '/' . ltrim($this->page->slug, '/') : '#',
-            'url'   => $this->link ?? '#',
-            'path'  => '/' . ltrim($this->link ?? '', '/'),
-            default => '#',
-        };
-    }
-    // ==== Scopes ====
 
+    /**
+     * Relasi recursive untuk eager-load semua turunan.
+     */
+    public function childrenRecursive(): HasMany
+    {
+        return $this->children()->with(['childrenRecursive', 'page']);
+    }
+
+    // ===== SCOPE =====
     public function scopeRoot($query)
     {
         return $query->whereNull('parent_id');
@@ -67,6 +61,49 @@ class MenuItems extends Model
     {
         return $query->orderBy('order');
     }
+
+    // ===== ACCESSOR URL =====
+    public function getUrlAttribute(): string
+    {
+        return match ($this->type) {
+            'page'  => $this->page ? '/' . ltrim($this->page->slug, '/') : '#',
+            'url'   => $this->link ?? '#',
+            'path'  => '/' . ltrim($this->link ?? '', '/'),
+            default => '#',
+        };
+    }
+
+    // ===== METHOD getUrl() — supaya Blade bisa panggil $item->getUrl() =====
+    public function getUrl(): string
+    {
+        return $this->url;
+    }
+
+    // ===== METHOD hasChildren() =====
+    public function hasChildren(): bool
+    {
+        if ($this->relationLoaded('children')) {
+            return $this->children->isNotEmpty();
+        }
+        return $this->children()->exists();
+    }
+
+    // ===== METHOD isActive() =====
+    public function isActive(): bool
+    {
+        $url = $this->getUrl();
+        if ($url === '#') return false;
+
+        // Anchor (#profil) → cek apakah di homepage
+        if (str_starts_with($url, '/#')) {
+            return url()->current() === url('/');
+        }
+
+        $current = url()->current();
+        return $current === $url || str_starts_with($current, $url . '/');
+    }
+
+    // ===== ACTIVITY LOG =====
     public function getActivitylogOptions(): LogOptions
     {
         return LogOptions::defaults()

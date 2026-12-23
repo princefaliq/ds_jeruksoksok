@@ -11,57 +11,42 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
-use Illuminate\Validation\Rules\Password; 
+use Illuminate\Validation\Rules\Password;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
     public function register(): void
     {
         //
     }
 
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-         // ▼▼▼ TAMBAHKAN INI ▼▼▼
         Paginator::useTailwind();
-        // ▲▲▲ SAMPAI SINI ▲▲▲
         $this->configureDefaults();
-        URL::forceScheme('https');
-        if (str_contains(config('app.url'), 'ngrok')) {
-            \Illuminate\Support\Facades\URL::forceRootUrl(config('app.url'));
-            \Illuminate\Support\Facades\URL::forceScheme('https');
+
+        // Force HTTPS hanya di production (bukan lokal)
+        if (app()->isProduction()) {
+            URL::forceScheme('https');
         }
 
-        // 2. Bagikan menu navigasi (header/footer)
-        View::composer('*', function ($view) {
-            $view->with('settings', Setting::publicCached());
-            $view->with('settings', Setting::publicCached());
+        // Ngrok handling
+        if (str_contains(config('app.url'), 'ngrok')) {
+            URL::forceRootUrl(config('app.url'));
+            URL::forceScheme('https');
+        }
 
-            // HAPUS CACHE SEMENTARA UNTUK TES
-            $menus = MenuItems::with([
-                'page', 
-                'children.page',
-                'children.children.page',
-                'children.children.children.page', // kalau butuh 4 level
-                ])
-                ->root()
+        // ===== VIEW COMPOSER: hanya untuk layout public =====
+        View::composer('public.layout', function ($view) {
+            $view->with('settings', Setting::publicCached());
+            $view->with('menuItems', MenuItems::root()
                 ->ordered()
-                ->get();
-
-            $view->with('menus', $menus);
+                ->with(['childrenRecursive', 'page'])
+                ->get()
+            );
         });
-
     }
 
-    /**
-     * Configure default behaviors for production-ready applications.
-     */
     protected function configureDefaults(): void
     {
         Date::use(CarbonImmutable::class);

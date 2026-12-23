@@ -3,20 +3,16 @@
 namespace Database\Seeders;
 
 use App\Models\Setting;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class SettingSeeder extends Seeder
 {
-    /**
-     * Run the database seeds.
-     */
     public function run(): void
     {
-         $settings = [
+        $settings = [
             // ===== GENERAL =====
             [
-                'group' => 'general', 'key' => 'site_name', 'value' => 'My Website',
+                'group' => 'general', 'key' => 'site_name', 'value' => 'Desa Jeruk SokSok',
                 'type' => 'text', 'label' => 'Nama Website',
                 'description' => 'Nama website yang tampil di header & title.',
                 'sort_order' => 1, 'is_public' => true,
@@ -34,107 +30,74 @@ class SettingSeeder extends Seeder
                 'sort_order' => 3, 'is_public' => true,
             ],
             [
-                'group'       => 'general',
-                'key'         => 'hero_image',
-                'value'       => null,
-                'type'        => 'image',
-                'label'       => 'Gambar Hero',
-                'description' => 'Gambar utama bagian atas homepage. Rekomendasi 1920x1080, format JPG/PNG/WebP, max 2MB.',
-                'default'     => 'hero-kantor.jpeg',
-                'sort_order'  => 4,
-                'is_public'   => true,
-            ],
-            [
-                'group'       => 'general',
-                'key'         => 'hero_video',
-                'value'       => null,
-                'type'        => 'video',                      // ← tipe baru (lihat catatan)
-                'label'       => 'Video Hero (Desktop)',
-                'description' => 'Video background hero untuk desktop. Format MP4 (H.264), rekomendasi 1920x1080, durasi 10-20 detik, max 5MB, tanpa audio.',
-                'default'     => null,
-                'sort_order'  => 5,
-                'is_public'   => true,
-            ],
-            [
-                'group'       => 'general',
-                'key'         => 'hero_video_mobile',
-                'value'       => null,
-                'type'        => 'video',
-                'label'       => 'Video Hero (Mobile)',
-                'description' => 'Opsional. Video versi mobile (resolusi 1280x720, max 2MB) agar hemat kuota. Kosongkan jika ingin pakai video desktop.',
-                'default'     => null,
-                'sort_order'  => 6,
-                'is_public'   => true,
-            ],
-            [
-                'group'       => 'general',
-                'key'         => 'hero_poster',
-                'value'       => null,
-                'type'        => 'image',
-                'label'       => 'Poster Video Hero',
-                'description' => 'Gambar fallback yang tampil sebelum video ter-load. Rekomendasi 1920x1080, max 500KB. Jika kosong, gunakan hero_image.',
-                'default'     => null,
-                'sort_order'  => 7,
-                'is_public'   => true,
+                'group' => 'general', 'key' => 'village_name', 'value' => 'Jeruk SokSok',
+                'type' => 'text', 'label' => 'Nama Desa',
+                'description' => 'Nama desa yang tampil di header & footer.',
+                'sort_order' => 10, 'is_public' => true,
             ],
 
+            // ===== HERO (Teks saja, gambar dikelola via menu Slider) =====
+            [
+                'group' => 'general', 'key' => 'hero_badge_text', 'value' => 'Portal Resmi Desa',
+                'type' => 'text', 'label' => 'Badge Hero',
+                'description' => 'Teks badge kecil di atas judul hero.',
+                'sort_order' => 20, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_title', 'value' => 'Transparansi & Pelayanan Publik',
+                'type' => 'text', 'label' => 'Judul Hero',
+                'description' => 'Judul utama hero.',
+                'sort_order' => 21, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_subtitle', 'value' => 'Informasi pembangunan, anggaran APBDes, dan kegiatan masyarakat dalam satu portal terpadu.',
+                'type' => 'textarea', 'label' => 'Subjudul Hero',
+                'description' => 'Deskripsi singkat di bawah judul hero.',
+                'sort_order' => 22, 'is_public' => true,
+            ],
 
             // ===== CONTACT =====
             [
-                'group' => 'contact', 'key' => 'email', 'value' => 'info@example.com',
+                'group' => 'contact', 'key' => 'email', 'value' => 'jeruksoksok2@gmail.com',
                 'type' => 'email', 'label' => 'Email Publik',
                 'description' => 'Email yang ditampilkan untuk publik.',
                 'sort_order' => 1, 'is_public' => true,
             ],
             [
-                'group' => 'contact', 'key' => 'phone', 'value' => '0812-3456-7890',
-                'type' => 'text', 'label' => 'No. HP / WhatsApp',
-                'description' => 'Nomor telepon yang tampil untuk publik.',
+                'group' => 'contact', 'key' => 'phone', 'value' => '(000) 000 000',
+                'type' => 'text', 'label' => 'No. Telepon Kantor',
+                'description' => 'Nomor telepon kantor desa.',
                 'sort_order' => 2, 'is_public' => true,
             ],
             [
-                'group' => 'contact', 'key' => 'address', 'value' => null,
-                'type' => 'textarea', 'label' => 'Alamat Kantor',
-                'description' => 'Alamat lengkap kantor.',
+                'group' => 'contact', 'key' => 'whatsapp_number', 'value' => '6281234567890',
+                'type' => 'text', 'label' => 'Nomor WhatsApp (format 62xxx)',
+                'description' => 'Nomor WA untuk tombol FAB. Format: 6281234567890 (tanpa + atau spasi).',
                 'sort_order' => 3, 'is_public' => true,
             ],
             [
-                'group' => 'contact', 'key' => 'maps_url', 'value' => null,
-                'type' => 'url', 'label' => 'Google Maps URL',
-                'description' => 'Link Google Maps lokasi kantor.',
+                'group' => 'contact', 'key' => 'address', 'value' => 'Jl. Sumber Tengah, Desa Jeruk SokSok',
+                'type' => 'textarea', 'label' => 'Alamat Kantor',
+                'description' => 'Alamat lengkap kantor.',
                 'sort_order' => 4, 'is_public' => true,
             ],
             [
-                'group'       => 'contact',
-                'key'         => 'maps_embed_url',
-                'value'       => '<iframe src="https://www.google.com/maps/embed?...', // URL iframe kamu
-                'type'        => 'textarea',
-                'label'       => 'URL Embed Maps (Iframe)',
-                'description' => 'URL dari menu "Share > Embed a map".',
-                'sort_order'  => 5,
-                'is_public'   => true,
+                'group' => 'contact', 'key' => 'maps_embed', 'value' => null,
+                'type' => 'textarea', 'label' => 'Google Maps Embed (Iframe)',
+                'description' => 'Buka Google Maps → cari lokasi → Share → Embed a map → Copy HTML → tempel di sini.',
+                'sort_order' => 5, 'is_public' => true,
             ],
             [
-                'group'       => 'contact',
-                'key'         => 'complaint_url',
-                'value'       => 'https://kanda.bondowosokab.go.id',
-                'type'        => 'url',
-                'label'       => 'URL Layanan Pengaduan',
-                'description' => 'Link aplikasi pengaduan eksternal (mis. KANDA).',
-                'default'     => 'https://kanda.bondowosokab.go.id',
-                'sort_order'  => 6,
-                'is_public'   => true,
+                'group' => 'contact', 'key' => 'complaint_url', 'value' => 'https://kanda.bondowosokab.go.id',
+                'type' => 'url', 'label' => 'URL Layanan Pengaduan',
+                'description' => 'Link aplikasi pengaduan eksternal.',
+                'sort_order' => 6, 'is_public' => true,
             ],
             [
-                'group'       => 'contact',
-                'key'         => 'complaint_desc',
-                'value'       => 'Sampaikan aspirasi & keluhan Anda',
-                'type'        => 'text',
-                'label'       => 'Deskripsi Layanan Pengaduan',
+                'group' => 'contact', 'key' => 'complaint_desc', 'value' => 'Sampaikan aspirasi & keluhan Anda',
+                'type' => 'text', 'label' => 'Deskripsi Layanan Pengaduan',
                 'description' => 'Deskripsi singkat tentang layanan pengaduan.',
-                'default'     => 'Sampaikan aspirasi & keluhan Anda',
-                'sort_order'  => 7,
-                'is_public'   => true,
+                'sort_order' => 7, 'is_public' => true,
             ],
 
             // ===== SOCIAL =====
@@ -162,35 +125,29 @@ class SettingSeeder extends Seeder
                 'description' => 'Link akun TikTok.',
                 'sort_order' => 4, 'is_public' => true,
             ],
-            [
-                'group' => 'social', 'key' => 'twitter_url', 'value' => null,
-                'type' => 'url', 'label' => 'Twitter / X URL',
-                'description' => 'Link akun Twitter/X.',
-                'sort_order' => 5, 'is_public' => true,
-            ],
 
             // ===== WORK HOURS =====
             [
-                'group'       => 'work_hours',
-                'key'         => 'work_hours_weekday',          // Senin–Kamis
-                'value'       => '08:00 - 15:00',
-                'type'        => 'text',
-                'label'       => 'Jam Kerja Senin – Kamis',
+                'group' => 'work_hours', 'key' => 'work_hours_weekday',
+                'value' => '08:00 - 15:00',
+                'type' => 'text', 'label' => 'Jam Kerja Senin – Kamis',
                 'description' => 'Contoh: 08:00 - 15:00.',
-                'sort_order'  => 1,
-                'is_public'   => true,
+                'sort_order' => 1, 'is_public' => true,
             ],
             [
-                'group'       => 'work_hours',
-                'key'         => 'work_hours_friday',           // Jumat (baru)
-                'value'       => '08:00 - 11:00',
-                'type'        => 'text',
-                'label'       => 'Jam Kerja Jumat',
-                'description' => 'Contoh: 08:00 - 11:00 (jam kerja Jumat biasanya lebih pendek).',
-                'sort_order'  => 2,
-                'is_public'   => true,
+                'group' => 'work_hours', 'key' => 'work_hours_friday',
+                'value' => '08:00 - 11:00',
+                'type' => 'text', 'label' => 'Jam Kerja Jumat',
+                'description' => 'Contoh: 08:00 - 11:00.',
+                'sort_order' => 2, 'is_public' => true,
             ],
-            // Sabtu & Minggu libur → tidak perlu setting
+            [
+                'group' => 'work_hours', 'key' => 'work_hours_note',
+                'value' => 'Sabtu & Minggu Libur',
+                'type' => 'text', 'label' => 'Catatan Hari Libur',
+                'description' => 'Catatan tambahan jam kerja.',
+                'sort_order' => 3, 'is_public' => true,
+            ],
 
             // ===== SEO =====
             [
@@ -205,21 +162,40 @@ class SettingSeeder extends Seeder
                 'description' => 'Deskripsi default untuk SEO (max 160 karakter).',
                 'sort_order' => 2, 'is_public' => true,
             ],
-             // ⬇️ TAMBAHKAN BLOK INI ⬇️
-             [
-                 'group' => 'seo', 'key' => 'og_image', 'value' => null,
-                 'type' => 'image', 'label' => 'Gambar Preview (OG Image)',
-                 'description' => 'Gambar yang muncul saat link dibagikan di WhatsApp/Facebook. Rekomendasi 1200x630px, max 300KB.',
-                 'default' => 'og-default.jpg',
-                 'sort_order' => 3, 'is_public' => true,
-             ],
+            [
+                'group' => 'seo', 'key' => 'og_image', 'value' => null,
+                'type' => 'image', 'label' => 'Gambar Preview (OG Image)',
+                'description' => 'Gambar preview share WhatsApp/Facebook. Rekomendasi 1200x630px.',
+                'sort_order' => 3, 'is_public' => true,
+            ],
             [
                 'group' => 'seo', 'key' => 'google_analytics_id', 'value' => null,
                 'type' => 'text', 'label' => 'Google Analytics ID',
                 'description' => 'Contoh: G-XXXXXXXXXX. Kosongkan jika tidak dipakai.',
                 'sort_order' => 4, 'is_public' => false,
             ],
+
+            // ===== FOOTER =====
+            [
+                'group' => 'general', 'key' => 'footer_copyright', 'value' => 'Pemerintah Desa Jeruk SokSok',
+                'type' => 'text', 'label' => 'Copyright Footer',
+                'description' => 'Nama yang tampil di copyright footer.',
+                'sort_order' => 30, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'privacy_policy_url', 'value' => '#',
+                'type' => 'url', 'label' => 'URL Privacy Policy',
+                'description' => 'Link halaman Privacy Policy.',
+                'sort_order' => 31, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'terms_url', 'value' => '#',
+                'type' => 'url', 'label' => 'URL Terms of Service',
+                'description' => 'Link halaman Terms of Service.',
+                'sort_order' => 32, 'is_public' => true,
+            ],
         ];
+
         foreach ($settings as $setting) {
             Setting::updateOrCreate(
                 ['key' => $setting['key']],

@@ -13,6 +13,6 @@ class HomeController extends Controller
         // Hitung jumlah dokumen per kategori informasi
       
 
-        return view('pages.home');
+        return view('public.pages.home');
     }
 }
