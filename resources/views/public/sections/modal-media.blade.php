@@ -19,93 +19,33 @@
         </div>
 
         <div id="mediaGrid" class="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+            @foreach($galeriAll as $item)
+                @php
+                    $isVideo = $item->tipe === 'video';
+                    $thumb   = $item->thumbnail;
+                    $lightboxUrl = $isVideo ? $item->embed_url : $item->file_url;
+                    $lightboxType = $isVideo ? 'video' : 'image';
+                @endphp
+                <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden"
+                     data-type="{{ $isVideo ? 'video' : 'image' }}"
+                     onclick="openLightbox('{{ $lightboxUrl }}','{{ $lightboxType }}')">
+                    <img src="{{ $thumb }}" loading="lazy"
+                         class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
+                         alt="{{ $item->judul }}"
+                         @if($isVideo) onerror="this.onerror=null;this.src='https://img.youtube.com/vi/{{ $item->youtube_id }}/hqdefault.jpg'" @endif>
 
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Kantor Desa">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Kantor Desa</span>
-                </div>
-            </div>
+                    @if($isVideo)
+                        <div class="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/60 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-circle-play text-3xl"></i>
+                        </div>
+                        <span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">VIDEO</span>
+                    @endif
 
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Rapat Desa">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Rapat Desa</span>
+                    <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
+                        <span class="text-white text-xs font-bold line-clamp-2">{{ $item->judul }}</span>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Video 1: hRGoq-W_wRo -->
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="video"
-                 onclick="openLightbox('https://www.youtube.com/embed/hRGoq-W_wRo','video')">
-                <img src="https://img.youtube.com/vi/hRGoq-W_wRo/maxresdefault.jpg"
-                     onerror="this.onerror=null;this.src='https://img.youtube.com/vi/hRGoq-W_wRo/hqdefault.jpg'"
-                     loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Video Kegiatan">
-                <div class="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/60 flex items-center justify-center text-white">
-                    <i class="fa-solid fa-circle-play text-3xl"></i>
-                </div>
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Video Kegiatan Desa</span>
-                </div>
-                <span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">VIDEO</span>
-            </div>
-
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Survei BSPS">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Survei BSPS</span>
-                </div>
-            </div>
-
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Perpustakaan">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Perpustakaan Desa</span>
-                </div>
-            </div>
-
-            <!-- Video 2: TGbq1FM5tzw -->
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="video"
-                 onclick="openLightbox('https://www.youtube.com/embed/TGbq1FM5tzw','video')">
-                <img src="https://img.youtube.com/vi/TGbq1FM5tzw/maxresdefault.jpg"
-                     onerror="this.onerror=null;this.src='https://img.youtube.com/vi/TGbq1FM5tzw/hqdefault.jpg'"
-                     loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Video Kegiatan 2">
-                <div class="absolute inset-0 bg-slate-950/40 group-hover:bg-slate-950/60 flex items-center justify-center text-white">
-                    <i class="fa-solid fa-circle-play text-3xl"></i>
-                </div>
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Video Kegiatan 2</span>
-                </div>
-                <span class="absolute top-2 right-2 bg-rose-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">VIDEO</span>
-            </div>
-
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Kegiatan Desa">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Kegiatan Desa</span>
-                </div>
-            </div>
-
-            <div class="media-item cursor-pointer group relative aspect-square rounded-2xl overflow-hidden" data-type="image"
-                 onclick="openLightbox('https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1600&q=80','image')">
-                <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=600&q=80" loading="lazy"
-                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500" alt="Administrasi Desa">
-                <div class="gallery-title absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/80 to-transparent">
-                    <span class="text-white text-xs font-bold">Administrasi Desa</span>
-                </div>
-            </div>
-
+            @endforeach
         </div>
 
         <div class="p-6 text-center border-t border-slate-800">
@@ -117,7 +57,7 @@
     </div>
 </div>
 
-<!-- ================= LIGHTBOX ================= -->
+<!-- LIGHTBOX -->
 <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-slate-950/95 backdrop-blur-md items-center justify-center p-4">
     <button id="lightboxClose" aria-label="Tutup lightbox" class="absolute top-6 right-6 z-10 w-11 h-11 rounded-full bg-white/10 hover:bg-rose-600 text-white flex items-center justify-center text-xl transition">
         <i class="fa-solid fa-xmark"></i>
@@ -131,6 +71,7 @@
     const lightboxContent = document.getElementById('lightboxContent');
 
     function openLightbox(url, type = 'image') {
+        if (!url || url === 'null') return;
         lightboxContent.innerHTML = '';
         if (type === 'video') {
             const sep = url.includes('?') ? '&' : '?';
@@ -236,49 +177,3 @@
 
     initMediaPagination();
 </script>
-
-
-{{-- ================= MODAL MAP ================= --}}
-@if(setting('maps_embed'))
-<div id="mapModal" class="fixed inset-0 z-[110] hidden bg-slate-950/95 backdrop-blur-md items-center justify-center p-4">
-    <div class="max-w-4xl w-full bg-slate-900 rounded-3xl overflow-hidden border border-slate-800 shadow-2xl">
-        <div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
-            <div>
-                <span class="text-brand-300 text-[11px] font-bold uppercase tracking-widest">Lokasi Kantor</span>
-                <h3 class="text-white font-extrabold text-lg">Desa Jeruk SokSok</h3>
-            </div>
-            <button onclick="closeMapModal()" aria-label="Tutup peta"
-                    class="w-10 h-10 rounded-full bg-slate-800 hover:bg-rose-600 text-white flex items-center justify-center transition">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-        <div class="aspect-video bg-black [&_iframe]:w-full [&_iframe]:h-full [&_iframe]:border-0">
-            {!! safe_maps_embed(setting('maps_embed')) !!}
-        </div>
-    </div>
-</div>
-
-<script>
-    function openMapModal() {
-        const m = document.getElementById('mapModal');
-        if (!m) return;
-        m.classList.remove('hidden');
-        m.classList.add('flex');
-        document.body.style.overflow = 'hidden';
-    }
-    function closeMapModal() {
-        const m = document.getElementById('mapModal');
-        if (!m) return;
-        m.classList.add('hidden');
-        m.classList.remove('flex');
-        document.body.style.overflow = '';
-    }
-    // ESC untuk tutup
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const m = document.getElementById('mapModal');
-            if (m && !m.classList.contains('hidden')) closeMapModal();
-        }
-    });
-</script>
-@endif

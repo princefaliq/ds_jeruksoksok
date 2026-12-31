@@ -91,4 +91,10 @@ class Article extends Model
             ->useLogName('article') // Beri nama log agar rapi saat difilter
             ->setDescriptionForEvent(fn(string $eventName) => "Artikel telah di-{$eventName}");
     }
+    public function getReadingTimeAttribute(): int
+    {
+        $text = strip_tags($this->content ?? '');
+        $words = str_word_count($text);
+        return max(1, (int) ceil($words / 200)); // 200 kata/menit
+    }
 }

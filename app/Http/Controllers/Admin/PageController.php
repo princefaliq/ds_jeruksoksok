@@ -87,19 +87,28 @@ class PageController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(UpdatePageRequest  $request, Page $page)
+    public function update(UpdatePageRequest $request, Page $page): RedirectResponse
     {
         $data = $request->validated();
 
-        if ($request->hasFile('pdf')) {
-            if ($page->pdf_path && Storage::disk('public')->exists($page->pdf_path)) {
-                Storage::disk('public')->delete($page->pdf_path);
-            }
-            $data['pdf_path'] = $request->file('pdf')->store('pages/pdf', 'public');
-        }
-        unset($data['pdf']);
+        // Samakan dengan store(): proses array pdfs
+        $data['pdfs'] = $this->processPdfs(
+            $request->input('pdfs', []),
+            $request->file('pdfs', [])
+        );
 
-        $page->update($data); // slug otomatis ✨
+        // Hapus file lama yang tidak lagi ada di pdfs baru
+        $oldFiles = collect($page->pdfs ?? [])->pluck('file')->filter()->toArray();
+        $newFiles = collect($data['pdfs'])->pluck('file')->filter()->toArray();
+        $toDelete = array_diff($oldFiles, $newFiles);
+
+        foreach ($toDelete as $file) {
+            if (Storage::disk('public')->exists($file)) {
+                Storage::disk('public')->delete($file);
+            }
+        }
+
+        $page->update($data);
 
         return redirect()
             ->route('pages.index')

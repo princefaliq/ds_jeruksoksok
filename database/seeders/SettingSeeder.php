@@ -35,6 +35,37 @@ class SettingSeeder extends Seeder
                 'description' => 'Nama desa yang tampil di header & footer.',
                 'sort_order' => 10, 'is_public' => true,
             ],
+            // ===== HERO SLIDER BEHAVIOR =====
+            [
+                'group' => 'general', 'key' => 'hero_autoplay', 'value' => '1',
+                'type' => 'boolean', 'label' => 'Autoplay Slider',
+                'description' => 'Aktifkan/Matikan autoplay slide otomatis.',
+                'sort_order' => 23, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_interval', 'value' => '5000',
+                'type' => 'number', 'label' => 'Interval Autoplay (ms)',
+                'description' => 'Durasi per slide dalam milidetik. Contoh: 5000 = 5 detik.',
+                'sort_order' => 24, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_show_arrows', 'value' => '1',
+                'type' => 'boolean', 'label' => 'Tampilkan Panah Navigasi',
+                'description' => 'Tampilkan tombol prev/next di kiri-kanan slider.',
+                'sort_order' => 25, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_show_dots', 'value' => '1',
+                'type' => 'boolean', 'label' => 'Tampilkan Dots Navigasi',
+                'description' => 'Tampilkan indikator titik di bawah slider.',
+                'sort_order' => 26, 'is_public' => true,
+            ],
+            [
+                'group' => 'general', 'key' => 'hero_overlay_opacity', 'value' => '85',
+                'type' => 'number', 'label' => 'Opacity Overlay Gradient (%)',
+                'description' => 'Tingkat kegelapan overlay gradient di atas gambar (0-100).',
+                'sort_order' => 27, 'is_public' => true,
+            ],
 
             // ===== HERO (Teks saja, gambar dikelola via menu Slider) =====
             [

@@ -37,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
         }
 
         // ===== VIEW COMPOSER: hanya untuk layout public =====
-        View::composer('public.layout', function ($view) {
+        View::composer('*', function ($view) {
             $view->with('settings', Setting::publicCached());
             $view->with('menuItems', MenuItems::root()
                 ->ordered()

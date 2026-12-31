@@ -4,7 +4,7 @@ import { computed } from 'vue';
 import {
     BookOpen, FolderGit2, LayoutGrid, Users, Shield, ShieldCheck,
     Settings2, File, List, Newspaper, FolderTree, Tag, Settings, 
-    FileStack, BookCopy, BookType, Building, ClockFading, Image,
+    UserStar, Link as LinkIcon, BookImage, Building, ClockFading, Image,
     Info,
 } from '@lucide/vue';
 import AppLogo from '@/components/AppLogo.vue';
@@ -33,7 +33,12 @@ import { index as categoriesIndex }   from '@/routes/categories';
 import { index as tagsIndex }         from '@/routes/tags';
 import { index as settingsIndex }     from '@/routes/settings';
 import { index as activityLogIndex } from '@/routes/activity-logs';
+import { index as heroSlidesIndex } from '@/routes/hero-slides';
+import { edit as profilIndex } from '@/routes/profil';
+import { index as layananTerkaitIndex } from '@/routes/layanan-terkait';
+import { index as galeriIndex } from '@/routes/galeri';
 import { usePermission } from '@/composables/usePermission';
+
 
 const page = usePage();
 const { can } = usePermission();
@@ -51,6 +56,10 @@ const urls: Record<string, string> = {
     tags:        tagsIndex().url as string,
     settings:    settingsIndex().url as string,
     activityLogs: activityLogIndex().url as string,
+    heroSlides: heroSlidesIndex().url as string,
+    profil: profilIndex().url as string,
+    layananTerkait: layananTerkaitIndex().url as string,
+    galeri: galeriIndex().url as string,
   
 };
 
@@ -87,6 +96,10 @@ const navItems = computed<NavItem[]>(() =>
                 { title: 'Tags',       href: urls.tags,       icon: Tag,        permission: 'tag.view' },
             ],
         },
+        { title: 'Hero Slides', href: urls.heroSlides, icon: Image, permission: 'hero-slide.view' },
+        { title: 'Profile', href: urls.profil, icon: UserStar, permission: 'profil.edit' },
+        { title: 'Layanan Terkait', href: urls.layananTerkait, icon: LinkIcon, permission: 'layanan-terkait.view' },
+        { title: 'Galeri', href: urls.galeri, icon: BookImage, permission: 'galeri.view' },
         {
             title: 'Access Control',
             icon: Settings2,
@@ -98,7 +111,6 @@ const navItems = computed<NavItem[]>(() =>
             ],
         },
         { title: 'Settings', href: urls.settings, icon: Settings, permission: 'setting.view' },
-        
     ]),
 );
 

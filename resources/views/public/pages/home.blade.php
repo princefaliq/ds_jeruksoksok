@@ -8,5 +8,6 @@
     @include('public.sections.sambutan')
     @include('public.sections.link-aplikasi')
     @include('public.sections.berita')
-    @include('public.sections.galeri')
+    @include('public.sections.galeri', ['galeriHome' => $galeriHome, 'galeriAll' => $galeriAll])
+    @include('public.sections.modal-media', ['galeriAll' => $galeriAll])
 @endsection

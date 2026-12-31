@@ -2,6 +2,10 @@
 
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\GaleriController;
+use App\Http\Controllers\Admin\HeroSlideController;
+use App\Http\Controllers\Admin\LayananTerkaitController;
+use App\Http\Controllers\Admin\ProfilDesaController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\PermissionController;
 use App\Http\Controllers\Admin\RoleController;
@@ -45,6 +49,7 @@ if (!function_exists('resourceWithPermissions')) {
             'roles'       => 'role',
             'permissions' => 'permission',
             'tags'        => 'tag',
+            'layanan-terkait' => 'layanan-terkait',
         ];
 
         $prefix = $permissionPrefix
@@ -113,6 +118,38 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
         ->name('articles.toggle-status')
         ->middleware('permission:article.edit');
 
+    // ===== Profil Desa (singleton) =====
+    Route::get('/profil', [ProfilDesaController::class, 'edit'])
+        ->name('profil.edit')
+        ->middleware('permission:profil.edit');
+
+    Route::put('/profil', [ProfilDesaController::class, 'update'])
+        ->name('profil.update')
+        ->middleware('permission:profil.edit');
+
+    // ===== Layanan Terkait =====
+    Route::prefix('layanan-terkait')->name('layanan-terkait.')->group(function () {
+        Route::patch('{layananTerkait}/toggle-active', [LayananTerkaitController::class, 'toggleActive'])
+            ->name('toggle-active')
+            ->middleware('permission:layanan-terkait.edit');
+
+        Route::patch('reorder', [LayananTerkaitController::class, 'reorder'])
+            ->name('reorder')
+            ->middleware('permission:layanan-terkait.edit');
+    });
+    Route::prefix('galeri')->name('galeri.')->group(function () {
+    Route::patch('{galeri}/toggle-active', [GaleriController::class, 'toggleActive'])
+        ->name('toggle-active')
+        ->middleware('permission:galeri.edit');
+
+    Route::patch('{galeri}/toggle-featured', [GaleriController::class, 'toggleFeatured'])
+        ->name('toggle-featured')
+        ->middleware('permission:galeri.edit');
+
+    Route::patch('reorder', [GaleriController::class, 'reorder'])
+        ->name('reorder')
+        ->middleware('permission:galeri.edit');
+});
     
 
 
@@ -130,6 +167,9 @@ Route::middleware(['auth', 'verified'])->prefix('admin')->group(function () {
     resourceWithPermissions('articles', ArticlesController::class);
     resourceWithPermissions('settings', SettingController::class);
     resourceWithPermissions('activity-logs', ActivityLogController::class, 'activity-log', ['create', 'show', 'edit', 'destroy']);
+    resourceWithPermissions('hero-slides', HeroSlideController::class);
+    resourceWithPermissions('layanan-terkait', LayananTerkaitController::class);
+    resourceWithPermissions('galeri', GaleriController::class);
    
     // Tambahkan route admin lain di sini
 

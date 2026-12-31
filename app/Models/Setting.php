@@ -74,7 +74,8 @@ class Setting extends Model
     public static function publicCached(): array
     {
         return collect(static::allCached())
-            ->filter(fn ($s) => !empty($s['is_public']))   // ← array, bukan ->is_public
+            ->filter(fn ($s) => !empty($s['is_public']))
+            ->map(fn ($s) => $s['value'] ?? $s['default'] ?? null)
             ->all();
     }
     public function getActivitylogOptions(): LogOptions

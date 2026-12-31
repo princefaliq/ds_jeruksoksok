@@ -63,6 +63,23 @@ class RolePermissionSeeder extends Seeder
             'activity-log.view',
             'activity-log.delete',
 
+            'hero-slide.view',
+            'hero-slide.create',
+            'hero-slide.edit',
+            'hero-slide.delete',
+
+            'profil.edit',
+
+            'layanan-terkait.view',
+            'layanan-terkait.create',
+            'layanan-terkait.edit',
+            'layanan-terkait.delete',
+
+            'galeri.view',
+            'galeri.create',
+            'galeri.edit',
+            'galeri.delete'
+
         ];
 
         foreach ($permissions as $permission) {
@@ -77,7 +94,7 @@ class RolePermissionSeeder extends Seeder
         $superAdmin = Role::firstOrCreate(['name' => 'super admin']);
         $superAdmin->syncPermissions(Permission::all());
 
-        // Role 2: Admin PPID Pusat (Bisa kelola dokumen & artikel, TAPI tidak bisa atur setting/menu)
+        // Role 2: Admin (Bisa kelola dokumen & artikel, TAPI tidak bisa atur setting/menu)
         $admin = Role::firstOrCreate(['name' => 'admin website']);
         $admin->syncPermissions([
             'user.view', 'user.create', 'user.edit', 'user.delete',
@@ -92,10 +109,26 @@ class RolePermissionSeeder extends Seeder
             'page.delete',
             'activity-log.view',
             'activity-log.delete',
-            
+            'hero-slide.view',
+            'hero-slide.create',
+            'hero-slide.edit',
+            'hero-slide.delete',
+
+            'profil.edit',
+
+            'layanan-terkait.view',
+            'layanan-terkait.create',
+            'layanan-terkait.edit',
+            'layanan-terkait.delete',
+
+            'galeri.view',
+            'galeri.create',
+            'galeri.edit',
+            'galeri.delete'
+
         ]);
 
-        // Role 3: PPID Pelaksana / OPD (Hanya bisa kelola dokumen miliknya sendiri)
+    
         
     }
 }
